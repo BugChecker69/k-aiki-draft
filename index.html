@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>葛飾合気会 | Katsushika Aikikai</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif JP (見出し用) / Noto Sans JP (本文用) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome (アイコン用) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kinari: '#f8f7f4',      /* 生成り（背景ベース） */
+            sumi: '#1f2937',        /* 墨色（テキスト・強調） */
+            konai: '#1e3a5f',       /* 紺藍（アクセントカラー） */
+            konaiLight: '#2c5282',  /* 紺藍ホバー用 */
+            haizakura: '#e5e2dc',   /* 薄い境界線・区切り */
+            enji: '#8b2635',        /* 差し色 */
+          },
+          fontFamily: {
+            serif: ['"Noto Serif JP"', 'serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f7f4;
+      color: #1f2937;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    /* 和モダンな縦線装飾 */
+    .vertical-accent {
+      position: relative;
+      padding-left: 1rem;
+    }
+    .vertical-accent::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.25rem;
+      bottom: 0.25rem;
+      width: 3px;
+      background-color: #1e3a5f;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-konai selection:text-white">
+
+  <!-- 1. ヘッダー・ナビゲーション -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-haizakura shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- ロゴ・サイトタイトル -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-konai text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-konaiLight transition-colors">
+            合
+          </div>
+          <div class="leading-tight">
+            <div class="font-serif font-bold text-lg md:text-xl tracking-widest text-sumi">葛飾合気会</div>
+            <div class="text-[10px] tracking-[0.2em] text-stone-500 uppercase">Katsushika Aikikai</div>
+          </div>
+        </a>
+
+        <!-- PC用ナビリンク -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
+          <a href="#news" class="hover:text-konai transition-colors py-2">お知らせ</a>
+          <a href="#schedule" class="hover:text-konai transition-colors py-2">スケジュール</a>
+          <a href="#members" class="hover:text-konai transition-colors py-2">会員限定エリア</a>
+          <a href="#contact" class="px-4 py-2 rounded-lg bg-konai text-white hover:bg-konaiLight transition-colors shadow-sm">
+            お問い合わせ
+          </a>
+        </nav>
+
+        <!-- スマホ用ハンバーガーメニューボタン -->
+        <button id="mobile-menu-btn" type="button" aria-label="メニューを開く" class="md:hidden p-2.5 rounded-lg text-sumi hover:bg-kinari transition-colors">
+          <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- スマホ用ドロワーメニュー -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-haizakura shadow-lg">
+      <nav class="px-4 py-4 space-y-1 text-sm font-medium text-stone-700">
+        <a href="#news" class="mobile-link block px-4 py-3 rounded-lg hover:bg-kinari hover:text-konai">お知らせ</a>
+        <a href="#schedule" class="mobile-link block px-4 py-3 rounded-lg hover:bg-kinari hover:text-konai">スケジュール</a>
+        <a href="#members" class="mobile-link block px-4 py-3 rounded-lg hover:bg-kinari hover:text-konai">会員限定エリア（写真館・Movie）</a>
+        <a href="#contact" class="mobile-link block px-4 py-3 rounded-lg bg-konai text-white text-center mt-2">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. ヒーローセクション -->
+    <section id="home" class="relative overflow-hidden bg-white border-b border-haizakura">
+      <!-- さりげない背景アクセント -->
+      <div class="absolute inset-0 opacity-[0.035] pointer-events-none" style="background-image: radial-gradient(#1e3a5f 1px, transparent 1px); background-size: 28px 28px;"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-kinari border border-haizakura text-xs font-medium text-konai tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-konai"></span>
+              東京都葛飾区 合気道団体
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-sumi tracking-wider leading-tight">
+              心身を調え、<br class="sm:hidden">和の武道を学ぶ。
+            </h1>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-xl">
+              葛飾合気会（会長：宮田哲哉）は、相手と争わず自然な理合を身につける合気道の稽古を通じて、世代を問わず心身の鍛錬と親睦を深めています。
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <a href="#schedule" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-konai text-white text-sm font-medium hover:bg-konaiLight transition-colors shadow-sm">
+                <i class="fa-regular fa-calendar"></i>
+                稽古スケジュールを見る
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white border border-konai text-konai text-sm font-medium hover:bg-kinari transition-colors">
+                <i class="fa-regular fa-paper-plane"></i>
+                お問い合わせフォームへ
+              </a>
+            </div>
+          </div>
+
+          <!-- 右側：落ち着いた和モダンタイポグラフィ枠 -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-kinari border border-haizakura p-8 sm:p-10 text-center shadow-sm">
+              <div class="w-24 h-24 mx-auto mb-5 rounded-full border-2 border-konai/30 bg-white flex items-center justify-center shadow-inner">
+                <span class="font-serif text-4xl text-konai font-semibold">和</span>
+              </div>
+              <div class="font-serif text-xl font-bold text-sumi tracking-[0.2em] mb-1">葛飾合気会</div>
+              <div class="text-xs text-stone-500 tracking-widest mb-4">会長：宮田哲哉</div>
+              <div class="h-px w-16 bg-konai/30 mx-auto mb-4"></div>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                初心者・見学・体験を随時受け付けております。<br>
+                スケジュールをご確認のうえ、お気軽にご連絡ください。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. お知らせセクション（GAS/JSON連携想定） -->
+    <section id="news" class="py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="vertical-accent">
+            <div class="text-xs font-medium tracking-[0.2em] text-konai uppercase">News</div>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-sumi mt-1">お知らせ</h2>
+          </div>
+          <p class="text-xs text-stone-500">
+            <i class="fa-solid fa-code-branch mr-1"></i>
+            本番ではGAS Webアプリ / JSONから <code class="bg-white px-1 py-0.5 rounded border border-haizakura">fetch()</code> して表示する想定
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- サンプル記事 1 -->
+          <article class="bg-white rounded-2xl border border-haizakura p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <time class="text-xs font-medium text-stone-500">2026.12.18</time>
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-konai/10 text-konai">稽古案内</span>
+            </div>
+            <h3 class="font-serif text-base font-bold text-sumi mb-2 leading-snug">年末年始の稽古日程について</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed flex-1">
+              年内の稽古は12月26日（土）までとなります。年始は1月9日（土）の稽古始めより再開いたします。詳細はスケジュール欄をご確認ください。
+            </p>
+          </article>
+
+          <!-- サンプル記事 2 -->
+          <article class="bg-white rounded-2xl border border-haizakura p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <time class="text-xs font-medium text-stone-500">2026.12.10</time>
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-enji/10 text-enji">会員向け</span>
+            </div>
+            <h3 class="font-serif text-base font-bold text-sumi mb-2 leading-snug">写真館・Movie（限定公開）を更新しました</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed flex-1">
+              秋季演武会の記録写真と、YouTube限定公開の解説動画リンクを追加いたしました。会員限定エリアよりご覧ください。
+            </p>
+          </article>
+
+          <!-- サンプル記事 3 -->
+          <article class="bg-white rounded-2xl border border-haizakura p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <time class="text-xs font-medium text-stone-500">2026.11.28</time>
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700">ご案内</span>
+            </div>
+            <h3 class="font-serif text-base font-bold text-sumi mb-2 leading-snug">ホームページ刷新と旧サイト並行運用のお知らせ</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed flex-1">
+              PC・スマホで見やすいシンプルな構成に更新しました。旧HPの資料はしばらくの間、フッターの「旧HP（アーカイブ）」より参照可能です。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. スケジュールセクション（Googleカレンダー埋め込み枠） -->
+    <section id="schedule" class="py-16 md:py-20 bg-white border-y border-haizakura">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="vertical-accent">
+            <div class="text-xs font-medium tracking-[0.2em] text-konai uppercase">Schedule</div>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-sumi mt-1">稽古スケジュール</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-kinari border border-haizakura text-stone-600">
+            <i class="fa-brands fa-google text-konai"></i>
+            本番時はGoogleカレンダーの埋め込みコードへ差し替え
+          </span>
+        </div>
+
+        <!-- レスポンシブ埋め込み枠（iframe差し替え用） -->
+        <div class="rounded-2xl border border-haizakura bg-kinari p-4 sm:p-6">
+          <div class="bg-white rounded-xl border border-haizakura overflow-hidden">
+            <!-- カレンダーヘッダー（モック） -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-haizakura bg-konai/5">
+              <div class="font-serif font-bold text-sm sm:text-base text-sumi">2026年 12月</div>
+              <div class="text-[11px] text-stone-500">Googleカレンダー埋め込みプレースホルダー（&lt;iframe&gt;）</div>
+            </div>
+            <!-- 曜日 -->
+            <div class="grid grid-cols-7 text-center text-xs font-medium text-stone-600 border-b border-haizakura bg-white">
+              <div class="py-2 text-enji">日</div>
+              <div class="py-2">月</div>
+              <div class="py-2">火</div>
+              <div class="py-2">水</div>
+              <div class="py-2">木</div>
+              <div class="py-2">金</div>
+              <div class="py-2 text-konai">土</div>
+            </div>
+            <!-- 日付グリッド（モック） -->
+            <div class="grid grid-cols-7 text-xs sm:text-sm divide-x divide-y divide-haizakura/60">
+              <div class="h-16 sm:h-20 p-1.5 text-stone-300">29</div>
+              <div class="h-16 sm:h-20 p-1.5 text-stone-300">30</div>
+              <div class="h-16 sm:h-20 p-1.5">1</div>
+              <div class="h-16 sm:h-20 p-1.5">2<div class="mt-1 px-1 py-0.5 rounded bg-konai text-white text-[10px] truncate">通常稽古</div></div>
+              <div class="h-16 sm:h-20 p-1.5">3</div>
+              <div class="h-16 sm:h-20 p-1.5">4</div>
+              <div class="h-16 sm:h-20 p-1.5">5<div class="mt-1 px-1 py-0.5 rounded bg-konai text-white text-[10px] truncate">通常稽古</div></div>
+              <div class="h-16 sm:h-20 p-1.5">6</div>
+              <div class="h-16 sm:h-20 p-1.5">7</div>
+              <div class="h-16 sm:h-20 p-1.5">8</div>
+              <div class="h-16 sm:h-20 p-1.5">9<div class="mt-1 px-1 py-0.5 rounded bg-konai text-white text-[10px] truncate">通常稽古</div></div>
+              <div class="h-16 sm:h-20 p-1.5">10</div>
+              <div class="h-16 sm:h-20 p-1.5">11</div>
+              <div class="h-16 sm:h-20 p-1.5">12<div class="mt-1 px-1 py-0.5 rounded bg-enji text-white text-[10px] truncate">講習会</div></div>
+              <div class="h-16 sm:h-20 p-1.5">13</div>
+              <div class="h-16 sm:h-20 p-1.5">14</div>
+              <div class="h-16 sm:h-20 p-1.5">15</div>
+              <div class="h-16 sm:h-20 p-1.5">16<div class="mt-1 px-1 py-0.5 rounded bg-konai text-white text-[10px] truncate">通常稽古</div></div>
+              <div class="h-16 sm:h-20 p-1.5">17</div>
+              <div class="h-16 sm:h-20 p-1.5">18</div>
+              <div class="h-16 sm:h-20 p-1.5">19<div class="mt-1 px-1 py-0.5 rounded bg-konai text-white text-[10px] truncate">通常稽古</div></div>
+            </div>
+          </div>
+          <p class="mt-3 text-xs text-stone-500 leading-relaxed">
+            ※本番運用時は、Googleカレンダーの「設定」→「カレンダーの統合」から取得した <code class="bg-white px-1.5 py-0.5 rounded border border-haizakura">&lt;iframe&gt;</code> コードへ差し替えてください（スマホ表示を考慮し、幅 <code class="bg-white px-1 rounded">w-full</code> のレスポンシブ枠として設計しています）。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 会員限定エリア（写真館・Movie） -->
+    <section id="members" class="py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="vertical-accent mb-8">
+          <div class="text-xs font-medium tracking-[0.2em] text-konai uppercase">Members Only</div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-sumi mt-1">会員限定エリア</h2>
+          <p class="text-sm text-stone-600 mt-2">
+            写真館およびMovieは会員向けに保護されています。認証情報については道場にてご案内いたします。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- 写真館（Basic認証想定） -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-haizakura p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-14 h-14 rounded-xl bg-konai/10 text-konai flex items-center justify-center text-2xl">
+                  <i class="fa-regular fa-images"></i>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sumi text-white text-xs font-medium">
+                  <i class="fa-solid fa-lock text-[10px]"></i>
+                  Basic認証
+                </span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-sumi mb-2">写真館（/gallery/）</h3>
+              <p class="text-sm text-stone-600 leading-relaxed mb-6">
+                演武会・審査会・日々の稽古写真を保管しています。さくらインターネット側の <code class="bg-kinari px-1.5 py-0.5 rounded text-xs">.htaccess</code>（Basic認証）で保護されたフォルダへ遷移します。
+              </p>
+            </div>
+            <button type="button" onclick="openAuthModal()" class="w-full py-3.5 px-5 rounded-lg bg-konai text-white text-sm font-medium hover:bg-konaiLight transition-colors flex items-center justify-center gap-2 shadow-sm">
+              <i class="fa-solid fa-key text-xs"></i>
+              写真館へ入る（認証デモ）
+            </button>
+          </div>
+
+          <!-- Movie（YouTube限定公開リンク集） -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-haizakura p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-enji/10 text-enji flex items-center justify-center text-xl">
+                  <i class="fa-brands fa-youtube"></i>
+                </div>
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-sumi">Movie（/movie/）</h3>
+                  <p class="text-xs text-stone-500">YouTube限定公開（Unlisted）動画リンク集</p>
+                </div>
+              </div>
+              <a href="/movie/" onclick="showToast(event, '本番時は認証後のMovieリンク集ページ（/movie/）へ遷移します。')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-sumi text-sumi text-xs font-medium hover:bg-kinari transition-colors">
+                一覧ページへ
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+
+            <!-- 限定公開動画カード サンプル3件 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="group block rounded-xl border border-haizakura bg-kinari overflow-hidden hover:border-konai transition-colors">
+                <div class="aspect-video bg-sumi/90 flex items-center justify-center relative">
+                  <i class="fa-solid fa-play text-white/90 text-xl group-hover:scale-110 transition-transform"></i>
+                  <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px]">限定公開</span>
+                </div>
+                <div class="p-3">
+                  <div class="text-xs font-bold text-sumi line-clamp-2 group-hover:text-konai">2026年 秋季演武会 記録映像</div>
+                  <div class="text-[10px] text-stone-500 mt-1 flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> YouTubeで開く
+                  </div>
+                </div>
+              </a>
+
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="group block rounded-xl border border-haizakura bg-kinari overflow-hidden hover:border-konai transition-colors">
+                <div class="aspect-video bg-sumi/90 flex items-center justify-center relative">
+                  <i class="fa-solid fa-play text-white/90 text-xl group-hover:scale-110 transition-transform"></i>
+                  <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px]">限定公開</span>
+                </div>
+                <div class="p-3">
+                  <div class="text-xs font-bold text-sumi line-clamp-2 group-hover:text-konai">基本技解説：一教・四方投げ</div>
+                  <div class="text-[10px] text-stone-500 mt-1 flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> YouTubeで開く
+                  </div>
+                </div>
+              </a>
+
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="group block rounded-xl border border-haizakura bg-kinari overflow-hidden hover:border-konai transition-colors">
+                <div class="aspect-video bg-sumi/90 flex items-center justify-center relative">
+                  <i class="fa-solid fa-play text-white/90 text-xl group-hover:scale-110 transition-transform"></i>
+                  <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px]">限定公開</span>
+                </div>
+                <div class="p-3">
+                  <div class="text-xs font-bold text-sumi line-clamp-2 group-hover:text-konai">受け身の基礎と足さばき</div>
+                  <div class="text-[10px] text-stone-500 mt-1 flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> YouTubeで開く
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. お問い合わせセクション（Googleフォーム・メールアドレス完全非掲載） -->
+    <section id="contact" class="py-16 md:py-20 bg-white border-t border-haizakura">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="vertical-accent mb-8">
+          <div class="text-xs font-medium tracking-[0.2em] text-konai uppercase">Contact</div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-sumi mt-1">お問い合わせ</h2>
+        </div>
+
+        <div class="bg-kinari rounded-2xl border border-haizakura p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <h3 class="font-serif text-xl font-bold text-sumi">見学・体験・入会のご相談</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                迷惑メール対策のため、ホームページ上にはメールアドレスを掲載しておりません。メールでのご連絡は下記の専用お問い合わせフォーム（Googleフォーム）よりお送りください。
+              </p>
+              <div class="pt-2">
+                <!-- GoogleフォームURL差し替え想定ボタン -->
+                <a href="https://forms.gle/example" target="_blank" rel="noopener noreferrer" onclick="showToast(event, '本番時は作成済みのGoogleフォームURLへ差し替えます（別タブで開きます）。')" class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-4 rounded-xl bg-konai text-white text-sm sm:text-base font-bold hover:bg-konaiLight transition-colors shadow-md">
+                  <i class="fa-regular fa-paper-plane"></i>
+                  お問い合わせフォームへ（別タブで開く）
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-xl border border-haizakura p-6 space-y-4">
+              <div class="text-xs font-medium text-stone-500 tracking-wider uppercase">基本情報・お電話</div>
+              <dl class="space-y-3 text-sm">
+                <div class="flex items-center justify-between border-b border-haizakura/70 pb-2.5">
+                  <dt class="text-stone-500">団体名</dt>
+                  <dd class="font-serif font-bold text-sumi">葛飾合気会</dd>
+                </div>
+                <div class="flex items-center justify-between border-b border-haizakura/70 pb-2.5">
+                  <dt class="text-stone-500">代表</dt>
+                  <dd class="font-medium text-sumi">会長：宮田哲哉</dd>
+                </div>
+                <div class="flex items-center justify-between border-b border-haizakura/70 pb-2.5">
+                  <dt class="text-stone-500">電話番号</dt>
+                  <dd>
+                    <a href="tel:0336912666" class="inline-flex items-center gap-1.5 text-konai font-bold text-base hover:underline">
+                      <i class="fa-solid fa-phone text-xs"></i>
+                      03-3691-2666
+                    </a>
+                  </dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-stone-500">URL</dt>
+                  <dd class="text-xs text-stone-600">https://www.k-aiki.com/</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. フッター -->
+  <footer class="bg-sumi text-stone-300 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-stone-700">
+        <div>
+          <div class="font-serif text-xl font-bold text-white tracking-widest">葛飾合気会</div>
+          <div class="text-xs text-stone-400 mt-1">会長：宮田哲哉 ／ 電話：03-3691-2666</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-xs">
+          <a href="#news" class="hover:text-white transition-colors">お知らせ</a>
+          <a href="#schedule" class="hover:text-white transition-colors">スケジュール</a>
+          <a href="#members" class="hover:text-white transition-colors">会員限定エリア</a>
+          <a href="#contact" class="hover:text-white transition-colors">お問い合わせ</a>
+          <a href="/old/" onclick="showToast(event, '旧HP（アーカイブ：/old/）へのリンクです。移行期間中はここから旧資料を参照できます。')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-stone-800 border border-stone-600 text-stone-200 hover:bg-stone-700 transition-colors">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            旧HP（アーカイブ）
+          </a>
+        </div>
+      </div>
+      <div class="pt-6 text-center text-xs text-stone-500">
+        &copy; 葛飾合気会
+      </div>
+    </div>
+  </footer>
+
+  <!-- 写真館 パスワード認証デモモーダル -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-haizakura animate-fade-in">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-konai/10 text-konai flex items-center justify-center">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-sumi">写真館（認証デモ）</h3>
+            <p class="text-xs text-stone-500">本番はサーバー側のBasic認証（.htaccess）</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="p-1.5 rounded-lg text-stone-400 hover:text-sumi hover:bg-kinari">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <p class="text-sm text-stone-600 mb-5 leading-relaxed">
+        会員限定の写真館（<code class="bg-kinari px-1 rounded text-xs">/gallery/</code>）にアクセスするための認証イメージです。デモ用パスワードを入力してください。
+      </p>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div>
+          <label for="auth-password" class="block text-xs font-medium text-stone-700 mb-1.5">パスワード</label>
+          <input type="password" id="auth-password" required placeholder="デモ用パスワード: aiki" class="w-full px-4 py-2.5 rounded-lg border border-haizakura bg-kinari focus:bg-white focus:outline-none focus:ring-2 focus:ring-konai text-sm">
+          <p class="text-[11px] text-stone-500 mt-1.5">※デモ確認用パスワードは <code class="bg-kinari px-1 rounded font-bold">aiki</code> です。</p>
+        </div>
+
+        <div id="auth-feedback" class="hidden text-xs p-3 rounded-lg leading-relaxed"></div>
+
+        <div class="flex gap-3 pt-1">
+          <button type="button" onclick="closeAuthModal()" class="flex-1 py-2.5 rounded-lg border border-haizakura text-stone-600 text-sm font-medium hover:bg-kinari transition-colors">
+            閉じる
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-lg bg-konai text-white text-sm font-medium hover:bg-konaiLight transition-colors">
+            認証する
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 汎用通知トースト -->
+  <div id="demo-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-sumi text-white text-xs sm:text-sm px-5 py-3.5 rounded-xl shadow-xl border border-stone-700">
+    <div class="flex items-start gap-3">
+      <i class="fa-solid fa-circle-info text-sky-300 mt-0.5"></i>
+      <span id="demo-toast-text" class="leading-relaxed"></span>
+    </div>
+  </div>
+
+  <script>
+    // スマホ用ハンバーガーメニュー開閉
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.className = 'fa-solid fa-bars text-xl';
+      });
+    });
+
+    // 写真館 パスワード認証デモモーダル
+    const authModal = document.getElementById('auth-modal');
+    const authPassword = document.getElementById('auth-password');
+    const authFeedback = document.getElementById('auth-feedback');
+
+    function openAuthModal() {
+      authPassword.value = '';
+      authFeedback.classList.add('hidden');
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+      setTimeout(() => authPassword.focus(), 100);
+    }
+
+    function closeAuthModal() {
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    }
+
+    function handleAuthSubmit(event) {
+      event.preventDefault();
+      const val = authPassword.value.trim();
+      authFeedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'bg-emerald-50', 'text-emerald-700');
+
+      if (val === 'aiki') {
+        authFeedback.classList.add('bg-emerald-50', 'text-emerald-700');
+        authFeedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i>認証に成功しました（デモ）。本番ではこのまま <strong>/gallery/</strong> 内の写真館アルバムが表示されます。';
+      } else {
+        authFeedback.classList.add('bg-red-50', 'text-red-700');
+        authFeedback.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i>パスワードが異なります。デモ用パスワード <strong>aiki</strong> を入力してください。';
+      }
+    }
+
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) closeAuthModal();
+    });
+
+    // 簡易通知トースト（alert代替）
+    let toastTimer = null;
+    function showToast(event, message) {
+      if (event) event.preventDefault();
+      const toast = document.getElementById('demo-toast');
+      document.getElementById('demo-toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+  </script>
+</body>
+</html>
